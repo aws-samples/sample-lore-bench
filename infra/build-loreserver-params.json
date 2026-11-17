@@ -1,0 +1,22 @@
+{
+  "commands": [
+    "#!/bin/bash",
+    "set -euo pipefail",
+    "export AWS_REGION=us-east-2",
+    "echo \"arch: $(uname -m)\"",
+    "docker info >/dev/null 2>&1 || { echo 'docker not running'; exit 1; }",
+    "ACCOUNT=$(aws sts get-caller-identity --query Account --output text)",
+    "REG=$ACCOUNT.dkr.ecr.us-east-2.amazonaws.com",
+    "aws ecr describe-repositories --repository-names loreserver >/dev/null 2>&1 || aws ecr create-repository --repository-name loreserver --image-scanning-configuration scanOnPush=true --tags Key=lore-bench-experiment,Value=rig",
+    "SHA=$(sudo -u participant git -C /lore-bench/lore rev-parse --short=12 HEAD)",
+    "echo \"building loreserver at lore commit $SHA (native $(uname -m))\"",
+    "cd /lore-bench/lore",
+    "docker build -f lore-server/Dockerfile -t loreserver:$SHA-stock . 2>&1 | tail -40",
+    "docker tag loreserver:$SHA-stock $REG/loreserver:$SHA-stock",
+    "aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin $REG",
+    "docker push $REG/loreserver:$SHA-stock 2>&1 | tail -10",
+    "echo \"PUSHED: $REG/loreserver:$SHA-stock\"",
+    "docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | head -5"
+  ],
+  "executionTimeout": ["7200"]
+}

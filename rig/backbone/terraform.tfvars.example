@@ -1,0 +1,8 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Copy to terraform.tfvars and fill in. NEVER commit terraform.tfvars (contains CIDRs).
+
+container_image       = "123456789012.dkr.ecr.us-east-2.amazonaws.com/loreserver:<lore-sha>-stock" # the tag rig/build-loreserver.sh pushes
+allowed_ingress_cidrs = ["203.0.113.10/32"] # operator workstation; add fleet egress IPs later
+
+# profile = "lore-bench" # only when running locally; omit on the orchestrator

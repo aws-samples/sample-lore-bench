@@ -1,0 +1,21 @@
+# Terraform — state stays per-experiment and out of git (CLAUDE.md)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# tfvars carry CIDRs/account-specific values; commit only *.tfvars.example
+*.tfvars
+!*.tfvars.example
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Raw experiment data stays local — only the reviewed results docs are published
+docs/results/data/*
+!docs/results/data/README.md

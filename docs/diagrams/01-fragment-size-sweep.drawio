@@ -1,0 +1,289 @@
+<mxfile host="Electron" version="29.6.1">
+  <diagram name="01-fragment-size-sweep" id="frag-sweep-01">
+    <mxGraphModel dx="2200" dy="1000" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2100" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title-group" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="1">
+          <mxGeometry height="83" width="1270" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="title-text" style="text;html=1;resizable=1;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=30;fontStyle=1;fontFamily=Helvetica;" value="Experiment 01 &#8212; Fragment Size Sweep Rig" vertex="1" parent="title-group">
+          <mxGeometry height="42" width="900" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle-text" style="text;html=1;resizable=0;points=[];autosize=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=16;fontFamily=Helvetica;" value="Five patched Lore client+server builds (64 KiB &#8211; 1 MiB expected fragment size) measured on both ingest paths against a backend recycled fresh per sweep point (us-east-2)" vertex="1" parent="title-group">
+          <mxGeometry height="25" width="1200" x="5" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="title-separator" style="line;strokeWidth=2;html=1;fontSize=14;strokeColor=#FF9900;fontFamily=Helvetica;" value="" vertex="1" parent="title-group">
+          <mxGeometry height="10" width="1260" x="5" y="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws-cloud" value="AWS Cloud &#8212; lore-bench account, us-east-2" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=light-dark(#232F3E0D,#232F3E0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="50" y="140" width="1270" height="830" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grp-orch" value="Orchestration" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="120" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-orch" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Helvetica;shadow=1;" value="orchestration host&lt;div&gt;&lt;i&gt;arm64 EC2 &#8212; terraform + variant builds over SSM&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-orch">
+          <mxGeometry x="51" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grp-ecr" value="Images" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="330" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-ecr" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;fontFamily=Helvetica;shadow=1;" value="Amazon ECR&lt;div&gt;&lt;i&gt;loreserver:4fa9870b86ef-cas1[-frag128k&#8230;1m]&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-ecr">
+          <mxGeometry x="51" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grp-datasets" value="Datasets" style="fillColor=#E8F5E9;strokeColor=#3F8624;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#3F8624;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="540" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-datasets" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Helvetica;shadow=1;" value="datasets bucket&lt;div&gt;&lt;i&gt;corpora + clients/&amp;lt;label&amp;gt;/lore&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-datasets">
+          <mxGeometry x="51" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grp-results" value="Results" style="fillColor=#E8F5E9;strokeColor=#3F8624;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#3F8624;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="700" width="150" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-results" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Helvetica;shadow=1;" value="results bucket&lt;div&gt;&lt;i&gt;per-op JSONL&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-results">
+          <mxGeometry x="51" y="24" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rig-vpc" value="lore-bench rig VPC" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=light-dark(#8C4FFF0D,#8C4FFF0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="340" y="70" width="580" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub-subnet" value="Public subnet (EIPs)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_public_subnet;strokeColor=#248814;fillColor=light-dark(#2488140D,#2488140D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" vertex="1" parent="rig-vpc">
+          <mxGeometry x="30" y="50" width="240" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-pod1" value="Edge cache" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="pub-subnet">
+          <mxGeometry x="55" y="55" width="130" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-pod1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Helvetica;shadow=1;" value="edge pod 1&lt;div&gt;&lt;i&gt;c8gd.xlarge, NVMe /srv/urc&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-pod1">
+          <mxGeometry x="41" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-pod2" value="Edge cache" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="pub-subnet">
+          <mxGeometry x="55" y="300" width="130" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-pod2" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Helvetica;shadow=1;" value="edge pod 2&lt;div&gt;&lt;i&gt;kept content-cold for cold-clone cells&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-pod2">
+          <mxGeometry x="41" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv-subnet" value="Private subnet" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_private_subnet;strokeColor=#147EBA;fillColor=light-dark(#147EBA0D,#147EBA0D);fillStyle=auto;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;fontFamily=Helvetica;" vertex="1" parent="rig-vpc">
+          <mxGeometry x="310" y="50" width="240" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-wt" value="Write tier" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="priv-subnet">
+          <mxGeometry x="55" y="55" width="130" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-wt" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;fontFamily=Helvetica;shadow=1;" value="ECS on EC2&lt;div&gt;&lt;i&gt;c8gd.2xlarge &#8212; variant loreserver image&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-wt">
+          <mxGeometry x="41" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-client" value="Sim dev fleet" style="fillColor=#FFF2E8;strokeColor=#ED7100;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#ED7100;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="priv-subnet">
+          <mxGeometry x="55" y="300" width="130" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-client" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Helvetica;shadow=1;" value="fleet client&lt;div&gt;&lt;i&gt;c7gd.2xlarge, variant lore CLI, /work NVMe&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-client">
+          <mxGeometry x="41" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="grp-s3frag" value="Fragment store" style="fillColor=#E8F5E9;strokeColor=#3F8624;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#3F8624;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="1030" y="130" width="170" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-s3frag" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Helvetica;shadow=1;" value="fragments bucket&lt;div&gt;&lt;i&gt;1 object per fragment &#8212; recycled per point&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-s3frag">
+          <mxGeometry x="61" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-ddb" value="Metadata store" style="fillColor=#F5E6F7;strokeColor=#C925D1;rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#C925D1;fontFamily=Helvetica;container=1;collapsible=0;shadow=1;strokeWidth=1.5;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="1030" y="360" width="170" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ic-ddb" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fontFamily=Helvetica;shadow=1;" value="DynamoDB &#215; 4&lt;div&gt;&lt;i&gt;fragments, fragment-metadata, mutable-typed-store, locks &#8212; ~2 rows/fragment&lt;/i&gt;&lt;/div&gt;" vertex="1" parent="grp-ddb">
+          <mxGeometry x="61" y="30" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-orch-ecr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-orch" target="ic-ecr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-orch-ecr-label" value="push variant images" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-orch-ecr">
+          <mxGeometry relative="1" x="0" y="0" as="geometry"><mxPoint x="10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-orch-dsets" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=0.25;entryY=0;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-orch" target="ic-datasets">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="85" y="300" /><mxPoint x="85" y="520" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-orch-dsets-label" value="publish patched CLIs" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-orch-dsets">
+          <mxGeometry relative="1" x="0.35" y="0" as="geometry"><mxPoint x="6" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-orch-wt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-orch" target="ic-wt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="135" y="40" /><mxPoint x="777" y="40" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-orch-wt-label" value="terraform over SSM: recycle S3+DDB, set variant image" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-orch-wt">
+          <mxGeometry relative="1" x="-0.2" y="0" as="geometry"><mxPoint y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-ecr-pod1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-ecr" target="ic-pod1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="280" y="384" /><mxPoint x="280" y="199" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ecr-pod1-label" value="docker pull" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-ecr-pod1">
+          <mxGeometry relative="1" x="0.4" y="0" as="geometry"><mxPoint x="-16" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-dsets-client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-datasets" target="ic-client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="135" y="700" /><mxPoint x="777" y="700" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-dsets-client-label" value="hydrate corpora + install variant CLI" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-dsets-client">
+          <mxGeometry relative="1" x="-0.1" y="0" as="geometry"><mxPoint y="10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-client-pod2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-client" target="ic-pod2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-pod2-label" value="pod path: lores:// clone / commit / sync" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-client-pod2">
+          <mxGeometry relative="1" x="0" y="0" as="geometry"><mxPoint y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-client-wt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-client" target="ic-wt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-wt-label" value="direct path (small tier: no pods)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-client-wt">
+          <mxGeometry relative="1" x="0" y="0" as="geometry"><mxPoint x="4" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-pod1-wt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-pod1" target="ic-wt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pod1-wt-label" value="durable I/O via write tier" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-pod1-wt">
+          <mxGeometry relative="1" x="0.1" y="0" as="geometry"><mxPoint y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e-pod2-wt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.75;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-pod2" target="ic-wt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="640" y="430" /><mxPoint x="640" y="240" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-wt-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-wt" target="ic-s3frag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-wt-s3-label" value="PUT/GET fragments" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-wt-s3">
+          <mxGeometry relative="1" x="0.2" y="0" as="geometry"><mxPoint y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e-wt-ddb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-wt" target="ic-ddb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="960" y="264" /><mxPoint x="960" y="435" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-wt-ddb-label" value="state + metadata writes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-wt-ddb">
+          <mxGeometry relative="1" x="0.3" y="0" as="geometry"><mxPoint x="-20" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e-client-results" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=1;entryY=0.5;fontFamily=Helvetica;" edge="1" parent="aws-cloud" source="ic-client" target="ic-results">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="765" y="760" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-client-results-label" value="per-op JSONL" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=11;fontFamily=Helvetica;" connectable="0" vertex="1" parent="e-client-results">
+          <mxGeometry relative="1" x="0.5" y="0" as="geometry"><mxPoint y="10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="1" vertex="1" parent="aws-cloud">
+          <mxGeometry x="150" y="280" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="2" vertex="1" parent="aws-cloud">
+          <mxGeometry x="160" y="60" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="3" vertex="1" parent="aws-cloud">
+          <mxGeometry x="230" y="710" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="4" vertex="1" parent="aws-cloud">
+          <mxGeometry x="680" y="470" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="5" vertex="1" parent="aws-cloud">
+          <mxGeometry x="731" y="392" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="6" vertex="1" parent="aws-cloud">
+          <mxGeometry x="985" y="110" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="step-7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=16;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;align=center;verticalAlign=middle;labelBackgroundColor=none;" value="7" vertex="1" parent="aws-cloud">
+          <mxGeometry x="600" y="730" width="28" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-bg" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=light-dark(#EDF3FF,#305363);strokeColor=#6c8ebf;" value="" vertex="1" parent="1">
+          <mxGeometry height="940" width="660" x="1360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-container" connectable="0" style="group" value="" vertex="1" parent="1">
+          <mxGeometry height="900" width="602" x="1380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-1" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-1-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="1" vertex="1" parent="leg-1">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-1-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Build variants&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;Orchestrator builds 4 patched loreserver images (frag128k&#8230;frag1m, MIN/EXPECTED/THRESHOLD scaled at stock 1:2:8 geometry) into ECR, and matching patched lore CLIs into the datasets bucket. Client and server always come from the same tree &#8212; chunking is client-side.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-1">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-2" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-2-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="2" vertex="1" parent="leg-2">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-2-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Per-point setup&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;Terraform (run on the orchestrator over SSM) recycles module.lore.module.data &#8212; a fresh fragments bucket and 4 fresh DynamoDB tables per sweep point, so storage and dedup numbers are clean &#8212; and repoints write tier + edge pods at the point&#8217;s image.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-2">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-3" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-3-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="3" vertex="1" parent="leg-3">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-3-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Hydrate&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;The fleet node installs the point&#8217;s CLI and hydrates Stack O Bot (725 MiB versioned tree) and meridian-subset-200 (200 &#215; 47.5 MiB UHD frames) onto instance store, manifest-verified. Every import trial gets a whole-tree XOR with a distinct byte so backend dedup can never flatter a later trial.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-3">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-4" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-4-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="4" vertex="1" parent="leg-4">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-4-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Pod path workloads&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;Import (commit = fragment upload, push = branch pointer &#8212; timed separately), span-mutation churn, cold + warm full clones, sparse checkout (clone --view). Pod 2 is kept content-cold so cold-clone cells are genuinely cold; warmth is read from pod-side /srv/urc size, never client wall time.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-4">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-5" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-5-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="5" vertex="1" parent="leg-5">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-5-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Direct path workloads&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;The same workloads straight at the write tier &#8212; the small-customer shape (no edge pods, for cost). Mandatory alongside the pod path in every performance run per CLAUDE.md.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-5">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-6" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-6-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="6" vertex="1" parent="leg-6">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-6-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Durable backend&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;Write tier persists one S3 object per fragment (flat hex BLAKE3 keys) and ~2 DynamoDB rows per fragment at v0.8.6. Fragment size therefore sets S3 PUT/GET counts and DynamoDB write volume per byte &#8212; the cost axis this sweep measures.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-6">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-7" connectable="0" style="group;fontFamily=Helvetica;" value="" vertex="1" parent="legend-container">
+          <mxGeometry height="110" width="600" x="0" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-7-badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007CBD;strokeColor=default;fontColor=#FFFFFF;fontStyle=1;fontSize=22;labelBackgroundColor=none;fontFamily=Helvetica;shadow=1;glass=0;strokeWidth=2;" value="7" vertex="1" parent="leg-7">
+          <mxGeometry height="38" width="40" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-7-desc" style="text;html=1;align=left;verticalAlign=top;spacingTop=-4;fontSize=14;labelBackgroundColor=none;whiteSpace=wrap;fontFamily=Helvetica;" value="&lt;div&gt;&lt;b&gt;Results&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: light-dark(rgb(0,0,0), rgb(255,255,255));&quot;&gt;Per-operation JSONL (with client sha256, image tag, backend generation) goes to the results bucket; the workstation collects CloudWatch windows (DynamoDB WCU/RCU + throttles, S3 requests + 5xx) and a full fragment inventory &#8212; count, stored bytes, size distribution &#8212; after every import and churn.&lt;/span&gt;&lt;/div&gt;" vertex="1" parent="leg-7">
+          <mxGeometry height="110" width="548" x="52" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

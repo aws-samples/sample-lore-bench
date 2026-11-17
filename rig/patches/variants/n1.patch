@@ -1,0 +1,62 @@
+From bfcf7c5a88bc4e9446f5cb318e8b005af6bb01b5 Mon Sep 17 00:00:00 2001
+From: lore-bench orchestrator <lore-bench@example.com>
+Date: Wed, 26 Aug 2026 17:45:39 -0500
+Subject: [PATCH] lore-bench experiment 02: portable aarch64 codegen variant
+ (neoverse-n1), v2
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Retarget BOTH tuning knobs from neoverse-512tvb to neoverse-n1 so the
+server image runs on Graviton2 (c6gd/m6gd):
+  - .cargo/config.toml target-cpu (Rust codegen)
+  - lore-base/build.rs -mcpu passed to cc for the native C parts (rpmalloc)
+
+v1 of this patch only covered the cargo config: the image booted and
+served TLS on Graviton2 but died with SIGILL (exit 132) on the first
+real request — the C allocator still carried 512tvb instructions.
+Verified live on c6gd.medium, 2026-08-26.
+
+BENCHMARK VARIANT ONLY - not an upstream commit. Codegen differs from
+the standard image; tag with the -n1 suffix.
+---
+ .cargo/config.toml | 5 +++--
+ lore-base/build.rs | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/.cargo/config.toml b/.cargo/config.toml
+index ed2158e..5416884 100644
+--- a/.cargo/config.toml
++++ b/.cargo/config.toml
+@@ -97,12 +97,13 @@ rustflags = [
+ #  The rust flags for this would be ["-C", "linker-flavor=lld-link"]
+ 
+ [target.aarch64-unknown-linux-gnu]
+-# Target Graviton3+
++# lore-bench experiment 02 portability variant: Graviton2-compatible codegen.
++# Stock pins neoverse-512tvb (Graviton3+), which SIGILLs on Graviton2 (c6gd/m6gd/t4g).
+ rustflags = [
+     "--cfg", "tokio_unstable",
+     "-C", "force-unwind-tables=yes",
+     "-C", "force-frame-pointers=yes",
+-    "-C", "target-cpu=neoverse-512tvb",
++    "-C", "target-cpu=neoverse-n1",
+     # Leave debug symbols in the binary for now, we want these in place for the server binary, but still split them via
+     # package-cli.sh for CLI binaries.
+     "-C", "split-debuginfo=off",
+diff --git a/lore-base/build.rs b/lore-base/build.rs
+index 9ce1f88..c275594 100644
+--- a/lore-base/build.rs
++++ b/lore-base/build.rs
+@@ -29,7 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         .includes(Some(native_dir.join("thirdparty")));
+ 
+     if platform == "linux" && arch == "aarch64" {
+-        cc_builder.flag("-mcpu=neoverse-512tvb");
++        cc_builder.flag("-mcpu=neoverse-n1");
+     }
+ 
+     if cc_builder.get_compiler().is_like_msvc() {
+-- 
+2.46.0
+

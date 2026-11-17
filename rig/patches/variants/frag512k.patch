@@ -1,0 +1,70 @@
+From 115291ce5ada37ab0a049ab5462c002a4f6f737e Mon Sep 17 00:00:00 2001
+From: lore-bench orchestrator <lore-bench@example.com>
+Date: Tue, 25 Aug 2026 09:22:07 -0500
+Subject: [PATCH] lore-bench experiment 01: fragment size variant frag512k
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Scale the three compile-time fragment-size constants by 8x,
+holding the stock geometry (MINIMUM = EXPECTED/2, THRESHOLD = 4x EXPECTED):
+
+  FRAGMENT_SIZE_MINIMUM    32 KiB -> 256 KiB   (lore-storage/src/concurrency.rs)
+  FRAGMENT_SIZE_EXPECTED   64 KiB -> 512 KiB   (lore-base/src/types/mod.rs)
+  FRAGMENT_SIZE_THRESHOLD 256 KiB -> 2 MiB   (lore-base/src/types/mod.rs)
+
+Everything else derives from these three at compile time: the FastCDC
+(min, avg, max) tuple (lore-storage/src/fragment_engine.rs:50), the
+single-fragment cutoff for whole files (lore-storage/src/write.rs:636,790),
+the wire-protocol payload validation (lore-base/src/types/mod.rs:313),
+MAX_CHUNK_SIZE (lore-transport), query MAX_FRAGMENTS (lore-server), and
+the fragment concurrency budget clamp (lore-storage/src/concurrency.rs:28).
+
+BENCHMARK VARIANT ONLY — not an upstream commit. Client and server must
+both be built from this tree (chunking is client-side; the server
+validates size_payload <= THRESHOLD, so a client with a larger threshold
+than its server fails loudly, while a client with a smaller one silently
+produces undersized fragments).
+---
+ lore-base/src/types/mod.rs      | 8 ++++----
+ lore-storage/src/concurrency.rs | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/lore-base/src/types/mod.rs b/lore-base/src/types/mod.rs
+index a6fbbc6..1ed6bb8 100644
+--- a/lore-base/src/types/mod.rs
++++ b/lore-base/src/types/mod.rs
+@@ -40,11 +40,11 @@ pub type RepositoryId = Partition;
+ /// Alias: a branch is identified by a `Context`.
+ pub type BranchId = Context;
+ 
+-/// Expected fragment payload size (64 KiB). Used for query batch sizing.
+-pub const FRAGMENT_SIZE_EXPECTED: usize = 64 * 1024;
++/// Expected fragment payload size (512 KiB). Used for query batch sizing.
++pub const FRAGMENT_SIZE_EXPECTED: usize = 512 * 1024;
+ 
+-/// Fragment size threshold (256 KiB) above which compression is applied.
+-pub const FRAGMENT_SIZE_THRESHOLD: usize = 256 * 1024;
++/// Fragment size threshold (2 MiB) above which compression is applied.
++pub const FRAGMENT_SIZE_THRESHOLD: usize = 2048 * 1024;
+ 
+ pub fn serialize_hex<S>(value: &[u8], serializer: S) -> Result<S::Ok, S::Error>
+ where
+diff --git a/lore-storage/src/concurrency.rs b/lore-storage/src/concurrency.rs
+index 5457a6a..4043205 100644
+--- a/lore-storage/src/concurrency.rs
++++ b/lore-storage/src/concurrency.rs
+@@ -10,8 +10,8 @@ use tokio::sync::SemaphorePermit;
+ 
+ use crate::compress::FRAGMENT_SIZE_THRESHOLD;
+ 
+-/// Minimum fragment size for chunking (32 KiB).
+-pub const FRAGMENT_SIZE_MINIMUM: usize = 32 * 1024;
++/// Minimum fragment size for chunking (256 KiB).
++pub const FRAGMENT_SIZE_MINIMUM: usize = 256 * 1024;
+ 
+ pub use lore_base::types::FRAGMENT_SIZE_EXPECTED;
+ 
+-- 
+2.46.0
+

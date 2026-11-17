@@ -1,0 +1,107 @@
+sample-lore-bench: third-party and other-origin material
+
+This repository is licensed under the MIT No Attribution license (MIT-0); see
+LICENSE. This file lists the material in the repository that was not written
+for it, with its origin and license, and then the software that the scripts
+and templates obtain at run time without including it.
+
+===============================================================================
+1. Included in this repository
+===============================================================================
+
+-------------------------------------------------------------------------------
+1.1 Lore (Epic Games, Inc.) -- MIT License
+-------------------------------------------------------------------------------
+
+Where:   rig/patches/variants/frag128k.patch
+         rig/patches/variants/frag1m.patch
+         rig/patches/variants/frag256k.patch
+         rig/patches/variants/frag512k.patch
+         rig/patches/variants/n1.patch
+
+What:    Benchmark-only changes written for this project, stored as diffs
+         against Lore source files. The unchanged context lines and the
+         removed lines in those diffs are Lore source code. No other Lore
+         source is included; the Lore tree itself is a git submodule (see 2).
+
+Source:  https://github.com/EpicGames/lore
+         The patches were written against commit 4fa9870b86ef (release v0.8.6).
+
+License text:
+
+    MIT License
+
+    Copyright (c) 2026 Epic Games, Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+    associated documentation files (the "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+    following conditions:
+
+    The above copyright notice and this permission notice shall be included in all copies or substantial
+    portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+    LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+    EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+    USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+1.2 AWS Cloud Game Development Toolkit -- MIT No Attribution (MIT-0)
+-------------------------------------------------------------------------------
+
+Where:   rig/modules/lore/       (50 files)
+         rig/modules/edge-pod/   (5 files)
+         LICENSE and CODE_OF_CONDUCT.md (copied unchanged)
+         SECURITY.md and CONTRIBUTING.md (started from the toolkit's files)
+
+What:    Copies of the toolkit's Lore Terraform module and its edge-pod
+         sub-module, changed for this project. The changes are listed in
+         rig/modules/lore/README.md.
+
+Source:  https://github.com/aws-games/cloud-game-development-toolkit
+         commit 29122f66dd6a938ffcf7387405148fbd8fa0b7c9, modules/unreal/lore
+
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+License: MIT No Attribution. The text is the same as this repository's
+LICENSE file.
+
+===============================================================================
+2. Referenced, not included
+===============================================================================
+
+Nothing in this section is redistributed by this repository. Each item is
+obtained from its publisher, under that publisher's own license and terms,
+when you clone the submodules or run the scripts and templates. Review those
+terms before you use them.
+
+Git submodules (pinned commits, see .gitmodules):
+
+  lore/                              https://github.com/EpicGames/lore
+                                     MIT License
+  cloud-game-development-toolkit/    https://github.com/aws-games/cloud-game-development-toolkit
+                                     MIT No Attribution
+
+Installed or downloaded at run time by the scripts and the Terraform, on the
+instances the rig creates and on your orchestration host. The tools you install
+on that host yourself (Terraform, Docker, git, the AWS CLI) are not listed.
+
+  Lore client and server             https://github.com/EpicGames/lore (release
+                                     binaries, and container images built from
+                                     the submodule source)
+  The hashicorp/aws,                 https://registry.terraform.io
+    hashicorp/random and
+    hashicorp/tls providers
+  Docker Engine                      the operating system's package repository
+  Rust toolchain (rustup)            https://sh.rustup.rs
+  AWS CLI version 2                  https://awscli.amazonaws.com
+  Operating system packages          the Amazon Linux 2023 and Ubuntu package
+                                     repositories (for example jq, openssl,
+                                     unzip, fio, protobuf-compiler)
+  Container base images              the image registries named in Lore's
+                                     Dockerfile and in rig/build-lore-cli.sh
+
+Test content (game projects and media) is not included and is not listed here;
+see the "Test content" section of README.md.

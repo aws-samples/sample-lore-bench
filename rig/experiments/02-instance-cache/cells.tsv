@@ -1,0 +1,30 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Experiment 02 cell table. One row = one measured configuration.
+# idx allocates XOR trial bytes (idx*4+1..4) and churn seeds (idx*10+1..) — never reuse.
+# wt_mem_mib / wt_cache_bytes MUST be explicit for shapes outside the module lookup
+# tables (see rig/modules/lore/README.md). cache = 80% of instance store.
+# image_suffix: stock = unpatched release build (64 KiB fragments; lore's Dockerfile tunes
+# arm64 for Neoverse V1, so a stock image SIGILLs on Graviton2); portable = generic
+# aarch64 codegen for c6gd (build-loreserver.sh <commit> portable). At Lore v0.8.6 the
+# suffixes were cas1 / cas1-n1 (the DynamoDB CAS fix, upstream since v0.9.0, and the n1 variant patch).
+#
+# idx	cell	phase	wt_type	edge_type	edge_count	image_suffix	wt_mem_mib	wt_cache_bytes	tier
+0	a-ref	A	c8gd.2xlarge	c8gd.xlarge	2	stock	13312	379200000000	small
+1	a-c8x	A	c8gd.xlarge	c8gd.xlarge	2	stock	6144	189600000000	small
+2	a-c8l	A	c8gd.large	c8gd.xlarge	2	stock	2560	94400000000	small
+3	a-c8m	A	c8gd.medium	c8gd.xlarge	2	stock	1024	47200000000	small
+4	a-c7m	A	c7gd.medium	c8gd.xlarge	2	stock	1024	47200000000	small
+5	a-c9m	A	c9gd.medium	c8gd.xlarge	2	stock	1024	47200000000	small
+6	a-c6m	A	c6gd.medium	c8gd.xlarge	2	portable	1024	47200000000	small
+7	a-c6l	A	c6gd.large	c8gd.xlarge	2	portable	2560	94400000000	small
+8	a-c7m-n1	A	c7gd.medium	c8gd.xlarge	2	portable	1024	47200000000	small
+10	b-ref	B	c8gd.2xlarge	c8gd.xlarge	2	stock	13312	379200000000	medium
+11	b-c8l	B	c8gd.2xlarge	c8gd.large	2	stock	13312	379200000000	medium
+12	b-c8m	B	c8gd.2xlarge	c8gd.medium	2	stock	13312	379200000000	medium
+13	b-c7l	B	c8gd.2xlarge	c7gd.large	2	stock	13312	379200000000	medium
+14	b-c9x	B	c8gd.2xlarge	c9gd.xlarge	2	stock	13312	379200000000	medium
+15	b-m8l	B	c8gd.2xlarge	m8gd.large	2	stock	13312	379200000000	medium
+16	b-wx	B	c8gd.xlarge	c8gd.xlarge	2	stock	6144	189600000000	medium
+17	b-wl	B	c8gd.large	c8gd.xlarge	2	stock	2560	94400000000	medium
+9	a-c7m-n1b	A	c7gd.medium	c8gd.xlarge	2	portable	1024	47200000000	small

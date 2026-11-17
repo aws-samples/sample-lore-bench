@@ -1,0 +1,6 @@
+[submodule "lore"]
+	path = lore
+	url = https://github.com/EpicGames/lore
+[submodule "cloud-game-development-toolkit"]
+	path = cloud-game-development-toolkit
+	url = https://github.com/aws-games/cloud-game-development-toolkit
